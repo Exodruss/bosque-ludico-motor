@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Escape Room Lúdico–Motor</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- PANTALLA INICIAL -->
+<section id="pantallaInicio" class="pantalla">
+  <img src="img/portada.png" alt="Portada" class="portada" onerror="this.style.display='none'">
+  <h1>🐦 Bosque Lúdico–Motor</h1>
+  <p class="intro">Acompaña al búho a recuperar las semillas mágicas completando los retos.</p>
+  <button class="btn-start" onclick="iniciarJuego()">Comenzar la aventura</button>
+</section>
+
+<!-- RETO 1 -->
+<section id="pantallaReto1" class="pantalla" style="display:none;">
+  <h2>🧩 Reto 1: Conecta conceptos</h2>
+  <p>Empareja cada palabra con su definición correcta.</p>
+  <div class="contenedor-reto1">
+    <div>
+      <h3>Palabras</h3>
+      <div id="listaPalabras" class="lista"></div>
+    </div>
+    <div>
+      <h3>Definiciones</h3>
+      <div id="listaDefiniciones" class="lista"></div>
+    </div>
+  </div>
+  <div class="controls">
+    <button onclick="comprobarReto1()" class="btn-check">Comprobar</button>
+    <button onclick="cargarReto1()" class="btn-start">Reiniciar Reto 1</button>
+  </div>
+</section>
+
+<!-- PREMIO RETO 1 -->
+<section id="pantallaPremio1" class="pantalla" style="display:none;">
+  <div class="premio-card">
+    <h2>🎉 ¡Reto 1 completado!</h2>
+    <div class="premio-body">
+      <div class="semilla">
+        <img src="img/semilla_magica.png" alt="Semilla Mágica" onerror="this.style.display='none'">
+        <h3>Semilla Mágica</h3>
+      </div>
+      <div class="mensaje-buho">
+        <p class="texto-buho">
+          La intervención lúdico–motora es una estrategia de Terapia Ocupacional que utiliza actividades de juego con componentes motores para fortalecer las habilidades funcionales del niño, mejorar su participación y promover su autonomía. En el caso de niños con epilepsia, esta intervención es segura, significativa y eficaz, ya que favorece el desarrollo motor, la regulación y la participación en actividades cotidianas a través del juego.
+        </p>
+      </div>
+    </div>
+    <div class="premio-actions">
+      <button onclick="continuarAReto2()" class="btn-next">Continuar al Reto 2</button>
+    </div>
+  </div>
+</section>
+
+<!-- RETO 2 -->
+<section id="pantallaReto2" class="pantalla" style="display:none;">
+  <h2>🟢 Reto 2: Actividad Segura</h2>
+  <p>Selecciona la actividad que SÍ es segura.</p>
+  <div class="r2-info">
+    <div>Ronda <span id="r2-round">1</span> / 4</div>
+    <div>Puntaje: <span id="r2-score">0</span></div>
+  </div>
+  <div id="r2-cards" class="r2-container"></div>
+  <div class="controls">
+    <button onclick="reiniciarReto2()" class="btn-start">Reiniciar Reto 2</button>
+  </div>
+</section>
+
+<!-- PREMIO RETO 2 -->
+<section id="pantallaPremio2" class="pantalla" style="display:none;">
+  <div class="premio-card">
+    <h2>🎉 ¡Reto 2 completado!</h2>
+    <div class="premio-body">
+      <div class="semilla">
+        <img src="img/semilla_sabiduria.png" alt="Semilla de Sabiduría" onerror="this.style.display='none'">
+        <h3>Semilla de Sabiduría</h3>
+      </div>
+      <div class="mensaje-buho">
+        <p class="texto-buho">“Has demostrado criterio y autocuidado. Sigue moviéndote con sabiduría.”</p>
+      </div>
+    </div>
+    <div class="premio-actions">
+      <button onclick="continuarAReto3()" class="btn-next">Continuar al Reto 3</button>
+    </div>
+  </div>
+</section>
+
+<!-- RETO 3 -->
+<section id="pantallaReto3" class="pantalla" style="display:none;">
+  <h2>🔵 Reto 3: Ordena la secuencia</h2>
+  <p>Organiza correctamente los pasos del enhebrado motor.</p>
+  <div id="r3-lista" class="r3-container"></div>
+  <div class="controls">
+    <button onclick="comprobarReto3()" class="btn-check">Comprobar</button>
+    <button onclick="iniciarReto3Setup()" class="btn-start">Reiniciar Reto 3</button>
+  </div>
+</section>
+
+<!-- PREMIO RETO 3 -->
+<section id="pantallaPremio3" class="pantalla" style="display:none;">
+  <div class="premio-card">
+    <h2>🎉 ¡Reto 3 completado!</h2>
+    <div class="premio-body">
+      <div class="semilla">
+        <img src="img/semilla_coordinacion.png" alt="Semilla de Coordinación" onerror="this.style.display='none'">
+        <h3>Semilla de Coordinación</h3>
+      </div>
+      <div class="mensaje-buho">
+        <p class="texto-buho">“Organizar tus movimientos también organiza tu mente. ¡Lo hiciste increíble!”</p>
+      </div>
+    </div>
+    <div class="premio-actions">
+      <button onclick="continuarAReto4()" class="btn-next">Continuar al Reto 4</button>
+    </div>
+  </div>
+</section>
+
+<!-- RETO 4 -->
+<section id="pantallaReto4" class="pantalla" style="display:none;">
+  <h2>🟣 Reto 4: Clasifica y Avanza</h2>
+  <p>Arrastra cada tarjeta a la columna correcta:</p>
+  <div class="r4-columns">
+    <div class="r4-col">
+      <h3>Movimientos reguladores / calmantes</h3>
+      <div id="drop-regulador" class="r4-drop"></div>
+    </div>
+    <div class="r4-col">
+      <h3>Movimientos activadores / no recomendados</h3>
+      <div id="drop-activador" class="r4-drop"></div>
+    </div>
+  </div>
+  <h4>Tarjetas:</h4>
+  <div id="r4-pool" class="r4-pool"></div>
+  <div class="controls">
+    <button onclick="comprobarReto4()" class="btn-check">Comprobar clasificación</button>
+    <button onclick="reiniciarReto4()" class="btn-start">Reiniciar Reto 4</button>
+  </div>
+</section>
+
+<!-- PREMIO RETO 4 -->
+<section id="pantallaPremio4" class="pantalla" style="display:none;">
+  <div class="premio-card">
+    <h2>🎉 ¡Reto 4 completado!</h2>
+    <div class="premio-body">
+      <div class="semilla">
+        <img src="img/semilla_autorregulacion.png" alt="Semilla de Autorregulación" onerror="this.style.display='none'">
+        <h3>Semilla de Autorregulación</h3>
+      </div>
+      <div class="mensaje-buho">
+        <p class="texto-buho">“Elegir el movimiento adecuado te hace más fuerte y más seguro. ¡Lo estás haciendo increíble!”</p>
+      </div>
+    </div>
+    <div class="premio-actions">
+      <button onclick="continuarAReto5()" class="btn-next">Continuar al Reto 5</button>
+    </div>
+  </div>
+</section>
+
+<!-- RETO 5 -->
+<section id="pantallaReto5" class="pantalla" style="display:none;">
+  <h2>🧠 Reto 5: Memoria Motora</h2>
+  <p>Encuentra los pares. Voltea dos tarjetas a la vez.</p>
+
+  <div id="memory-info" class="memory-info">
+    <div>Parejas encontradas: <span id="mem-found">0</span> / 8</div>
+    <div>Intentos: <span id="mem-attempts">0</span></div>
+  </div>
+
+  <div id="memory-grid" class="memory-grid"></div>
+
+  <div class="controls">
+    <button onclick="reiniciarReto5()" class="btn-start">Reiniciar Memoria</button>
+  </div>
+</section>
+
+<!-- PREMIO RETO 5 -->
+<section id="pantallaPremio5" class="pantalla" style="display:none;">
+  <div class="premio-card">
+    <h2>🎉 ¡Reto 5 completado!</h2>
+    <div class="premio-body">
+      <div class="semilla">
+        <img src="img/semilla_maestria.png" alt="Semilla de Maestría Motora" onerror="this.style.display='none'">
+        <h3>Semilla de Maestría Motora</h3>
+      </div>
+      <div class="mensaje-buho">
+        <p class="texto-buho">“Tu cuerpo, tu ritmo y tu seguridad son tu mayor poder. Has completado un camino increíble.”</p>
+      </div>
+    </div>
+    <div class="premio-actions">
+      <button onclick="continuarAReto6()" class="btn-next">Continuar al Reto 6</button>
+    </div>
+  </div>
+</section>
+
+<!-- RETO 6 -->
+<section id="pantallaReto6" class="pantalla" style="display:none;">
+  <h2>🏁 Reto 6: Rompecódigo Motor</h2>
+  <p>Escoge la palabra que mejor resume todo lo que lograste durante la aventura.</p>
+
+  <div id="r6-pregunta" class="r6-pregunta">
+    <p><strong>¿Qué habilidad has fortalecido durante toda esta aventura?</strong></p>
+  </div>
+
+  <div id="r6-opciones" class="r6-opciones"></div>
+
+  <div class="controls">
+    <button id="r6-comprobar" class="btn-check" disabled onclick="comprobarReto6()">Comprobar respuesta</button>
+    <button onclick="reiniciarReto6()" class="btn-start">Reiniciar Reto 6</button>
+  </div>
+</section>
+
+<!-- PANTALLA FINAL -->
+<section id="pantallaFinal" class="pantalla" style="display:none;">
+  <h2>🌟 ¡Has completado el Bosque Lúdico–Motor! 🌟</h2>
+
+  <p class="mensaje-final">
+    Recuperaste las 5 semillas mágicas y demostraste habilidades motoras,
+    cognitivas y de autorregulación.<br><br>
+    ¡El búho guardián está orgulloso de ti!
+  </p>
+
+  <div class="semillas-final">
+    <div class="semilla-final"><img src="img/semilla_magica.png" alt=""><p>Semilla Mágica</p></div>
+    <div class="semilla-final"><img src="img/semilla_sabiduria.png" alt=""><p>Semilla de Sabiduría</p></div>
+    <div class="semilla-final"><img src="img/semilla_coordinacion.png" alt=""><p>Semilla de Coordinación</p></div>
+    <div class="semilla-final"><img src="img/semilla_autorregulacion.png" alt=""><p>Semilla de Autorregulación</p></div>
+    <div class="semilla-final"><img src="img/semilla_maestria.png" alt=""><p>Semilla de Maestría</p></div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-next" onclick="mostrarDiploma()">Ver Diploma</button>
+    <button class="btn-start" onclick="mostrarCreditos()">Ver Créditos</button>
+  </div>
+</section>
+
+<!-- PANTALLA DIPLOMA -->
+<section id="pantallaDiploma" class="pantalla" style="display:none;">
+  <h2>📜 Diploma del Bosque Lúdico–Motor</h2>
+  <p>Escribe el nombre del participante y descarga su diploma.</p>
+
+  <div id="diplomaContainer" class="diploma-container">
+    <div id="diplomaArea" class="diploma-area">
+      <img src="img/buho.png" class="diploma-owl" alt="Búho" onerror="this.style.display='none'">
+      <h3 class="diploma-title">Diploma del Bosque Lúdico–Motor</h3>
+      <p class="diploma-sub">Este diploma se otorga a:</p>
+      <input id="diplomaName" type="text" placeholder="Escribe el nombre aquí" maxlength="50" />
+      <p class="diploma-text">
+        Por haber completado exitosamente los 6 retos del Bosque Lúdico–Motor,
+        demostrando habilidad motora, toma de decisiones, autocuidado y valentía.
+      </p>
+      <div class="diploma-seeds">
+        <img src="img/semilla_magica.png" alt="">
+        <img src="img/semilla_sabiduria.png" alt="">
+        <img src="img/semilla_coordinacion.png" alt="">
+        <img src="img/semilla_autorregulacion.png" alt="">
+        <img src="img/semilla_maestria.png" alt="">
+      </div>
+      <div class="diploma-footer">
+        <p>Otorgado por el Bosque Lúdico–Motor</p>
+        <p class="small-mark">© exodruss</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-start" onclick="descargarDiploma()">Descargar Diploma (PNG)</button>
+    <button class="btn-check" onclick="imprimirDiploma()">Imprimir / Guardar como PDF</button>
+    <button class="btn-next" onclick="mostrarCreditos()">Ir a Créditos</button>
+    <button class="btn-start" onclick="volverInicio()">Volver al inicio</button>
+  </div>
+</section>
+
+<!-- PANTALLA CREDITOS -->
+<section id="pantallaCreditos" class="pantalla" style="display:none;">
+  <h2>🎬 Créditos</h2>
+  <div class="creditos">
+    <p><strong>Proyecto desarrollado por:</strong></p>
+    <ul>
+      <li>Ingeniero Edwin Agudelo</li>
+      <li>Laura Camila Silva Sánchez</li>
+    </ul>
+    <p><strong>Universidad:</strong> Universidad Nacional</p>
+    <p><strong>Docente:</strong> Leyla Sanabria</p>
+    <p><strong>Agradecimientos:</strong> A los niños que inspiran este proyecto y al Bosque Lúdico–Motor por su magia.</p>
+    <p class="small-mark">© exodruss</p>
+  </div>
+
+  <div class="controls">
+    <button class="btn-start" onclick="volverInicio()">Volver al Inicio</button>
+  </div>
+</section>
+
+<!-- html2canvas (para descargar diploma como imagen) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
